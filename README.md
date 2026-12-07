@@ -196,7 +196,94 @@ I1 + I2 + I3 >= 2
 
 **Назначение:** при непустом буфере увеличивает счётчик записей до фильтрации, вызывает `filterDuplicates()`, записывает уникальные записи через `writeArchive()`, обновляет счётчики и очищает буфер.
 
-### 8. Статистика работы программы
+### 8. Блок-схемы алгоритмов
+
+Ниже приведены блок-схемы главной функции и функций, реализующих основную логику программы. Изображения находятся в каталоге `docs/flowcharts/`. В GitHub они отображаются непосредственно в README.
+
+| Функция | Файл блок-схемы |
+|---|---|
+| `main()` | [`01_main.jpg`](docs/flowcharts/01_main.jpg) |
+| `readEvent()` | [`02_readEvent.jpg`](docs/flowcharts/02_readEvent.jpg) |
+| `isDuplicate()` | [`03_isDuplicate.jpg`](docs/flowcharts/03_isDuplicate.jpg) |
+| `filterDuplicates()` | [`04_filterDuplicates.jpg`](docs/flowcharts/04_filterDuplicates.jpg) |
+| `getElapsedMinutes()` | [`05_getElapsedMinutes.jpg`](docs/flowcharts/05_getElapsedMinutes.jpg) |
+| `shouldArchive()` | [`06_shouldArchive.jpg`](docs/flowcharts/06_shouldArchive.jpg) |
+| `writeArchive()` | [`07_writeArchive.jpg`](docs/flowcharts/07_writeArchive.jpg) |
+| `processBuffer()` | [`08_processBuffer.jpg`](docs/flowcharts/08_processBuffer.jpg) |
+
+#### Главная функция `main()`
+
+<details>
+<summary>Показать блок-схему main()</summary>
+
+![Блок-схема функции main()](docs/flowcharts/01_main.jpg)
+
+</details>
+
+#### Функция `readEvent()`
+
+<details>
+<summary>Показать блок-схему readEvent()</summary>
+
+![Блок-схема функции readEvent()](docs/flowcharts/02_readEvent.jpg)
+
+</details>
+
+#### Функция `isDuplicate()`
+
+<details>
+<summary>Показать блок-схему isDuplicate()</summary>
+
+![Блок-схема функции isDuplicate()](docs/flowcharts/03_isDuplicate.jpg)
+
+</details>
+
+#### Функция `filterDuplicates()`
+
+<details>
+<summary>Показать блок-схему filterDuplicates()</summary>
+
+![Блок-схема функции filterDuplicates()](docs/flowcharts/04_filterDuplicates.jpg)
+
+</details>
+
+#### Функция `getElapsedMinutes()`
+
+<details>
+<summary>Показать блок-схему getElapsedMinutes()</summary>
+
+![Блок-схема функции getElapsedMinutes()](docs/flowcharts/05_getElapsedMinutes.jpg)
+
+</details>
+
+#### Функция `shouldArchive()`
+
+<details>
+<summary>Показать блок-схему shouldArchive()</summary>
+
+![Блок-схема функции shouldArchive()](docs/flowcharts/06_shouldArchive.jpg)
+
+</details>
+
+#### Функция `writeArchive()`
+
+<details>
+<summary>Показать блок-схему writeArchive()</summary>
+
+![Блок-схема функции writeArchive()](docs/flowcharts/07_writeArchive.jpg)
+
+</details>
+
+#### Функция `processBuffer()`
+
+<details>
+<summary>Показать блок-схему processBuffer()</summary>
+
+![Блок-схема функции processBuffer()](docs/flowcharts/08_processBuffer.jpg)
+
+</details>
+
+### 9. Статистика работы программы
 
 По завершении работы программа выводит:
 
@@ -209,7 +296,7 @@ I1 + I2 + I3 >= 2
 
 Записи до фильтрации — это количество корректных событий, переданных на обработку во всех архивных периодах. Количество записанных в архив событий равно количеству записей до фильтрации за вычетом удалённых дубликатов.
 
-### 9. Файлы проекта
+### 10. Файлы проекта
 
 - `main.c` — исходный код программы;
 - `input.txt` — входные сообщения;
@@ -217,7 +304,7 @@ I1 + I2 + I3 >= 2
 - `README.md` — описание проекта и функций;
 - `docs/flowcharts/` — блок-схемы основных функций в формате JPG.
 
-### 10. Компиляция и запуск
+### 11. Компиляция и запуск
 
 Компиляция в терминале:
 
@@ -233,7 +320,7 @@ gcc main.c -o main.exe
 
 Программа открывает `input.txt` для чтения, а `archive.txt` — для записи. При каждом запуске прежнее содержимое `archive.txt` перезаписывается.
 
-### 11. Проведённые проверки
+### 12. Проведённые проверки
 
 В процессе проверки были использованы следующие наборы входных данных:
 
@@ -247,6 +334,6 @@ gcc main.c -o main.exe
 
 Дополнительно проверялась ситуация, когда выполнено только одно условие регламента: при трёх сообщениях и временном интервале более 30 минут буфер не архивировался до завершения чтения файла; при финальной обработке были удалены два дубликата.
 
-### 12. Заключение
+### 13. Заключение
 
 В результате разработана программа на языке C для формирования архива событий виртуальных машин. Программа читает и проверяет входные сообщения, преобразует их в записи структуры `Event`, накапливает события в оперативном буфере, проверяет регламент архивации по правилу «2 из 3», удаляет дубликаты и сохраняет обработанные записи в архивный файл.
